@@ -1,0 +1,74 @@
+<idea-plugin>
+  <!-- 插件唯一id，不能和其他插件项目重复，所以推荐使用com.xxx.xxx的格式插件不同版本之间不能更改，若没有指定，则与插件名称相同 -->
+  <id>com.dong.plugin.id</id>
+  <!-- 插件名称，别人在官方插件库搜索你的插件时使用的名称 -->
+  <name>Mybatis Log Plus</name>
+  <!-- 插件版本号 -->
+  <version>3.1.3</version>
+  <!-- 供应商主页和email（不能使用默认值，必须修改成自己的）-->
+  <vendor email="pg.liudong@qq.com" url="https://gitee.com/pg-liudong/mybatis-log-plus-usage">liudong</vendor>
+  <!-- 插件的描述 （不能使用默认值，必须修改成自己的。并且需要大于40个字符）-->
+  <description><![CDATA[<p>
+                <b>
+                    <a href="https://github.com/pg-liudong/mybatis-log-plus-usage">Github</a> |
+                    <a href="https://gitee.com/pg-liudong/mybatis-log-plus-usage">Gitee</a>
+                </b>
+            </p>
+            <br/>
+            <p><b>This is a plugin for restoring mybatis sql logs to the original whole executable sql.</b></p>
+            <h2>Features</h2>
+            <ul>
+                <li>Custom choice to start or pause.</li>
+                <li>The rules for capturing sql can be customized.</li>
+                <li>You can choose whether to format sql.</li>
+                <li>You can customize the color of different sql statement types.</li>
+                <li>Select the console sql log and right click "Capture Sql" menu to restore sql.</li>
+                <li>You can paste the SQL log into the log window and click format to restore SQL.</li>
+            </ul>
+            <h2>特征</h2>
+            <ul>
+                <li>可以根据需要开启或停止</li>
+                <li>可以自定义捕获sql的规则</li>
+                <li>可以根据需要选择是否格式化sql</li>
+                <li>可以根据需要自定义不同sql语句类型的颜色</li>
+                <li>选择控制台sql日志并单击右键“Capture sql”菜单以恢复sql</li>
+            </ul>
+            <h2>View</h2>
+            <img width="400" height="200" src="https://gitee.com/pg-liudong/wechat-pic-bed/raw/master/202201142233788.jpeg"  alt=""/>]]></description>
+  <!-- 插件版本变更信息，支持HTML标签；将展示在 settings | Plugins 对话框和插件仓库的Web页面 -->
+  <change-notes><![CDATA[<h3>Fixed</h3>
+
+<ul><li>Fixed null parameter values not being replaced in SQL, now correctly displays as NULL.</li></ul>]]></change-notes>
+  <!-- 插件兼容IDEA build 号-->
+  <!-- please see https://plugins.jetbrains.com/docs/intellij/build-number-ranges.html for description -->
+  <idea-version since-build="222" />
+  <!-- 插件所依赖的其他插件的id -->
+  <!-- please see https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html
+         on how to target different products -->
+  <!--必须为企业版或社区版本-->
+  <depends>com.intellij.modules.lang</depends>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.java</depends>
+  <depends>com.intellij.gradle</depends>
+  <!-- 声明该插件对IDEA core或其他插件的扩展 -->
+  <extensions defaultExtensionNs="com.intellij">
+    <!-- Add your extensions here -->
+    <java.programPatcher implementation="com.dong.mybatis.log.main.PreRun" />
+    <console.folding implementation="com.dong.mybatis.log.main.component.MyConsoleFolding" />
+    <!-- Add your extensions here -->
+    <consoleFilterProvider implementation="com.dong.mybatis.log.main.MybatisLogConsoleFilterProvider" />
+    <toolWindow id="Mybatis Log Plus" icon="/icons/ibatis.svg" secondary="true" anchor="bottom" factoryClass="com.dong.mybatis.log.main.MybatisLogToolWindowFactory" />
+  </extensions>
+  <!-- Gradle 任务管理器扩展 -->
+  <extensions defaultExtensionNs="org.jetbrains.plugins.gradle">
+    <gradleTaskManagerExtension implementation="com.dong.mybatis.log.main.PreRunGradle" />
+  </extensions>
+  <!-- 编写插件动作 -->
+  <actions>
+    <!-- Add your actions here -->
+    <action class="com.dong.mybatis.log.main.CaptureSqlAnAction" id="CaptureSqlAnAction" text="Capture Sql" description="Capture sql">
+      <add-to-group group-id="EditorPopupMenu" anchor="last" />
+      <add-to-group group-id="ConsoleEditorPopupMenu" anchor="before" relative-to-action="ConsoleView.ClearAll" />
+    </action>
+  </actions>
+</idea-plugin>

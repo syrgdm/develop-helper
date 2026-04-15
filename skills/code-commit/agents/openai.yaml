@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Commit"
+  short_description: "Split unrelated changes into local commits."
+  default_prompt: "Use this skill to inspect changes, split unrelated work into separate commits, propose Chinese commit messages, and commit only after explicit confirmation of file scope and message."
